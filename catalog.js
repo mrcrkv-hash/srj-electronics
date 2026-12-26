@@ -17,7 +17,12 @@ const products = [...document.querySelectorAll('.product')];
 const normalize = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
 const catalog = products.map(product => ({
   product,
-  keywords: normalize(product.textContent + (product.dataset.terms || "") + product.querySelector('img').alt)
+  // Keep each brand separate so adjacent names cannot form a false match.
+  keywords: [
+    ...Array.from(product.querySelectorAll('h3, span'), node => node.textContent),
+    product.dataset.terms || '',
+    product.querySelector('img').alt
+  ].map(normalize).join(' ')
 }));
 
 function filterProducts() {
