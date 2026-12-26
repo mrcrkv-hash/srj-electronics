@@ -1,0 +1,114 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("assets/fonts/montserrat-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+:root{--navy:#102b56;--red:#971b2d;--ink:#16263a;--muted:#526174;--paper:#f3f6fa;--line:#dbe2ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff}a{color:inherit}a:focus-visible{outline:3px solid #d04c60;outline-offset:4px}.wrap{max-width:1220px;margin:auto;padding:0 48px}
+header{background:white;border-bottom:1px solid var(--line)}.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.wordmark {
+  font-family: Montserrat, system-ui, sans-serif;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  line-height: 1.04;
+  letter-spacing: -.012em;
+  color: var(--navy);
+  text-decoration: none;
+}
+.brand-logo { display: block; width: 84px; height: auto; flex: none; object-fit: contain; }
+nav .button { white-space: nowrap; }
+nav{display:flex;gap:21px;align-items:center;font-size:.92rem;font-weight:650}nav a{text-decoration:none;color:var(--navy)}nav a:hover{color:var(--red)}
+.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:740;padding:12px 20px;border-radius:5px;background:var(--red);color:white!important;border:1px solid var(--red);min-height:48px}.button:hover{background:#771222}.button.secondary{background:transparent;border-color:var(--navy);color:var(--navy)!important}.button.secondary:hover{background:var(--paper)}
+footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px;align-items:center}.footer-row p{margin:0;color:var(--muted);font-size:.9rem}.footer-row a{font-weight:650;color:var(--navy)}
+.instagram{display:inline-flex;align-items:center;gap:9px;min-height:44px}
+nav .instagram{justify-content:center;width:44px;margin:0 -8px}
+@media(max-width:1160px) {
+  .header-inner { gap: 14px; padding-inline: 24px; }
+  nav { gap: 15px; }
+  .wordmark { font-size: 1.2rem; }
+}
+@media(max-width:1040px) {
+  nav > a:not(.button,.instagram) { display: none; }
+}
+@media(max-width:950px) {
+  .wrap { padding-inline: 24px; }
+  .header-inner { gap: 12px; min-height: 72px; }
+  .brand-logo { width: 72px; }
+  nav { gap: 14px; }
+  nav .button { font-size: .82rem; padding: 8px 12px; min-height: 44px; }
+}
+@media(max-width:600px){
+  .header-inner { padding-inline: 14px; gap: 8px; }
+  .wordmark { gap: 6px; font-size: clamp(1rem, 5vw, 1.3rem); }
+  .brand-name span { display: block; }
+  .brand-logo { width: clamp(60px, 18vw, 76px); }
+  nav { gap: 6px; }
+  nav .instagram { margin: 0; }
+  nav .button { padding: 8px 10px; min-height: 44px; }
+  .profile-prefix { display: none; }
+}
+@media(max-width:500px){
+  .profile-label { display: none; }
+  nav .button { min-width: 44px; padding-inline: 7px; }
+}
+@media(max-width:350px){
+  .header-inner { padding-inline: 10px; gap: 4px; }
+  .wordmark { gap: 4px; }
+  nav { gap: 2px; }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* The PDF is also in the menu so the brand can stay full-size on small phones. */
+@media(max-width:414px) {
+  nav > .button { display: none; }
+}
+.menu { position: relative; }
+.menu summary {
+  list-style: none;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--navy);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary:focus-visible { outline: 3px solid #d04c60; outline-offset: 2px; }
+.menu summary:hover, .menu[open] summary { background: var(--paper); }
+.menu svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.menu:not([open]) .close-icon, .menu[open] .open-icon { display: none; }
+.menu-links {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 9px);
+  right: 0;
+  width: min(310px, 100vw - 28px);
+  max-height: calc(100vh - 94px);
+  max-height: calc(100dvh - 94px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 12px 32px #102b5626;
+}
+.menu-links a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 14px;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+.menu-links a:is(:hover,:focus-visible) { background: var(--paper); color: var(--red); outline-offset: -2px; }
+.menu-links .policies { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--line); }
+.menu-links .policies a { font-size: .94rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: .9rem; }
+.footer-links a { padding: 6px 0; text-underline-offset: 4px; }
+.footer-links a:hover { color: var(--red); }
