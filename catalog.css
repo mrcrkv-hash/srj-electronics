@@ -48,7 +48,7 @@
 .controls svg, .search svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .logos { border-block: 1px solid var(--line); }
 .logos-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; }
-.logos-row a { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; height: 98px; }
+.logos-row a { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; height: 98px; }
 .logos-row a:hover { background: var(--paper); }
 .logos-row a > img { width: 78%; max-width: 126px; height: 42px; object-fit: contain; }
 /* Frame the original marks on the catalogue cover and the wire package. */
