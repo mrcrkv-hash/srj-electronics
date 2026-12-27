@@ -21,12 +21,21 @@ const catalog = products.map(product => ({
   keywords: [
     ...Array.from(product.querySelectorAll('h3, span, .description'), node => node.textContent),
     product.dataset.terms || '',
-    product.querySelector('img').alt
+    ...Array.from(product.querySelectorAll('.photo img'), image => image.alt)
   ].map(normalize).join(' ')
 }));
 
+const wirePhoto = document.querySelector('.photo.wire');
+const wireBrands = document.getElementById('wire-brands');
+const rheinDetail = document.getElementById('rhein-detail');
+
 function filterProducts() {
   const words = search.value.split(/\s+/).map(normalize).filter(Boolean);
+  // Show the selected wire brand at full size, and both packs when browsing.
+  const wireBrand = words.find(word => word === 'rhein' || word === 'polycab');
+  wirePhoto.dataset.brand = wireBrand || '';
+  rheinDetail.hidden = wireBrand !== 'rhein';
+  wireBrands.hidden = !rheinDetail.hidden;
   let matches = 0;
   for (const { product, keywords } of catalog) {
     product.hidden = !words.every(word => keywords.includes(word));
