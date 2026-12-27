@@ -19,7 +19,7 @@ const catalog = products.map(product => ({
   product,
   // Keep each brand separate so adjacent names cannot form a false match.
   keywords: [
-    ...Array.from(product.querySelectorAll('h3, span'), node => node.textContent),
+    ...Array.from(product.querySelectorAll('h3, span, .description'), node => node.textContent),
     product.dataset.terms || '',
     product.querySelector('img').alt
   ].map(normalize).join(' ')
